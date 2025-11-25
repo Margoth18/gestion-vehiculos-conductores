@@ -1,1 +1,224 @@
-GET http://local host: 9090/conductores HTTP/1.1
+@host = http://localhost:3000
+### Variables
+
+
+### GESTIÓN DE CONDUCTORES
+
+### 1. Obtener todos los conductores (GET)
+GET {{host}}/conductores
+Content-Type: application/json
+
+### 2. Crear un conductor (POST)
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "Alejandro Machaca",
+  "dni": "23165416",
+  "licencia": "Loc002",
+  "fechaNacimiento": "1991-01-01"
+}
+
+### 3. Crear otro conductor (POST)
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "María García",
+  "dni": "87654321",
+  "licencia": "LIC002",
+  "fechaNacimiento": "1992-05-15"
+}
+
+### 4. Obtener conductor por ID 
+GET {{host}}/conductores/2
+Content-Type: application/json
+
+### 5. Actualizar conductor 
+PUT {{host}}/conductores/1
+Content-Type: application/json
+
+{
+  "nombre": "Juan Carlos Pérez",
+  "licencia": "LIC001-UPDATED"
+}
+
+### 6. Eliminar conductor (DELETE) - Reemplaza :id con ID real
+DELETE {{host}}/conductores/3
+Content-Type: application/json
+
+###GESTIÓN DE VEHÍCULOS
+
+### 7. Obtener todos los vehículos (GET)
+GET {{host}}/vehiculos
+Content-Type: application/json
+
+### 8. Crear un vehículo 
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "ABC123",
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "año": 2020,
+  "conductorId": 1
+}
+
+### 9. Crear otro vehículo (POST)
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "XYZ789",
+  "marca": "Honda",
+  "modelo": "Civic",
+  "año": 2021,
+  "conductorId": 1
+}
+
+### 10. Obtener vehículo por ID 
+GET {{host}}/vehiculos/1
+Content-Type: application/json
+
+### 11. Actualizar vehículo 
+PUT {{host}}/vehiculos/1
+Content-Type: application/json
+
+{
+  "modelo": "Corolla Hybrid",
+  "año": 2022
+}
+
+### 12. Eliminar vehículo 
+DELETE {{host}}/vehiculos/2
+Content-Type: application/json
+
+###  PRUEBAS DE VALIDACIÓN Y ERRORES
+
+### 13. Error: Crear conductor con DNI duplicado
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "Pedro Duplicado",
+  "dni": "12345678",
+  "licencia": "LIC003",
+  "fechaNacimiento": "1988-03-20"
+}
+
+### 14. Error: Crear conductor con licencia duplicada
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "Ana Duplicada",
+  "dni": "11111111",
+  "licencia": "LIC001",
+  "fechaNacimiento": "1995-07-10"
+}
+
+### 15. Error: Crear vehículo con placa duplicada
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "ABC123",
+  "marca": "Nissan",
+  "modelo": "Sentra",
+  "año": 2019,
+  "conductorId": 1
+}
+
+### 16. Error: Crear vehículo con conductor inexistente
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "NEW123",
+  "marca": "Ford",
+  "modelo": "Focus",
+  "año": 2020,
+  "conductorId": 999
+}
+
+### 17. Error: Validación de datos inválidos en conductor
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "A",
+  "dni": "123",
+  "licencia": "L",
+  "fechaNacimiento": "fecha-invalida"
+}
+
+### 18. Error: Validación de datos inválidos en vehículo
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "A",
+  "marca": "",
+  "modelo": "",
+  "año": 1700,
+  "conductorId": "no-numero"
+}
+
+### 19. Prueba de eliminación en cascada
+### Primero crear un conductor con vehículos
+POST {{host}}/conductores
+Content-Type: application/json
+
+{
+  "nombre": "Conductor para Eliminar",
+  "dni": "55555555",
+  "licencia": "LIC555",
+  "fechaNacimiento": "1980-12-25"
+}
+
+### Luego crear vehículos para este conductor
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "CASCADA1",
+  "marca": "Mazda",
+  "modelo": "3",
+  "año": 2023,
+  "conductorId": 3
+}
+
+POST {{host}}/vehiculos
+Content-Type: application/json
+
+{
+  "placa": "CASCADA2",
+  "marca": "Kia",
+  "modelo": "Rio",
+  "año": 2022,
+  "conductorId": 3
+}
+
+### Verificar que el conductor tiene vehículos
+GET {{host}}/conductores/3
+Content-Type: application/json
+
+### Eliminar el conductor (debería eliminar también sus vehículos)
+DELETE {{host}}/conductores/3
+Content-Type: application/json
+
+### Verificar que los vehículos fueron eliminados
+GET {{host}}/vehiculos
+Content-Type: application/json
+
+### PRUEBAS DE CONSULTAS ESPECÍFICAS
+
+### 20. Ver conductor con sus vehículos
+GET {{host}}/conductores/1
+Content-Type: application/json
+
+### 21. Ver vehículo con su conductor
+GET {{host}}/vehiculos/1
+Content-Type: application/json
+

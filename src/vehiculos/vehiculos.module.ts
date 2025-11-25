@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
-import { VehiculosController } from './vehiculos.controller';
 import { VehiculosService } from './vehiculos.service';
+import { VehiculosController } from './vehiculos.controller';
 
 @Module({
   controllers: [VehiculosController],
-  providers: [VehiculosService]
+  providers: [VehiculosService],
+  exports: [VehiculosService],
 })
 export class VehiculosModule {}
